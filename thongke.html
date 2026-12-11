@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicCare - Thống kê &amp; Lịch khám</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <div class="container">
+            <div class="page-title">
+                <h1>Thống kê &amp; Lịch khám sắp tới</h1>
+                <p>Tổng hợp số liệu lịch hẹn theo trạng thái, theo khoa, theo buổi và danh sách bệnh nhân cần khám trong 7 ngày tới.</p>
+            </div>
+
+            <!-- Thẻ số liệu -->
+            <div class="stat-grid">
+                <div class="stat-card"><span class="stat-label">Tổng lịch hẹn</span><b id="stat-total">0</b></div>
+                <div class="stat-card pending"><span class="stat-label">Chờ xác nhận</span><b id="stat-pending">0</b></div>
+                <div class="stat-card confirmed"><span class="stat-label">Đã xác nhận</span><b id="stat-confirmed">0</b></div>
+                <div class="stat-card cancelled"><span class="stat-label">Đã hủy</span><b id="stat-cancelled">0</b></div>
+            </div>
+
+            <div class="stats-layout">
+                <section class="card">
+                    <h2>Số lịch hẹn theo khoa</h2>
+                    <div id="dept-chart"></div>
+
+                    <h2 style="margin-top:24px">Theo buổi khám</h2>
+                    <div class="session-bar" id="session-bar"></div>
+                    <div class="session-legend" id="session-legend"></div>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">
+                        <h2>Lịch khám 7 ngày tới</h2>
+                        <button class="btn btn-primary btn-sm" id="btn-export">⬇ Xuất file Excel (CSV)</button>
+                    </div>
+                    <div id="upcoming"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/thongke.js"></script>
+</body>
+</html>
